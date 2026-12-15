@@ -1,8 +1,15 @@
 <?php
 $publicRoot = realpath(__DIR__ . '/../public');
 $requestedPath = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+
+// Redirigir la raíz del dominio a la página de inicio
+if ($requestedPath === '/' || $requestedPath === '') {
+    header('Location: /pages/index.html');
+    exit;
+}
+
 $requestedFile = realpath(
-$publicRoot . DIRECTORY_SEPARATOR . ltrim($requestedPath, '/\\')
+    $publicRoot . DIRECTORY_SEPARATOR . ltrim($requestedPath, '/\\')
 );
 
 if (
